@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAATHRA'S SWEET 18 // MY FOREVER GEM 💎</title>
+    <!-- Google Fonts for Bubblegum & Saturated Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;700;900&family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="candyland-theme locked-viewport">
+    <!-- Full-screen lock entrance overlay -->
+    <div id="entranceOverlay" class="entrance-overlay-screen">
+        <div class="entrance-gift-box bounce-loop" id="giftBoxContainer">
+            <div class="gift-sticker">🎁</div>
+            <h2 class="font-bubble">Yaathra's Sweet 18 Gift</h2>
+            <p>I crafted a sweet magical universe for you. Tap the gift box to unwrap it!</p>
+            <button class="candy-btn open-gift-btn" id="openGiftBtn" onclick="handleUnwrapGiftManual()">🍬 UNWRAP GIFT
+                🍬</button>
+        </div>
+
+        <!-- The "Would you love me?" Interactive Modal -->
+        <div class="love-question-modal hidden-modal" id="loveQuestionModal">
+            <span class="modal-heart-sticker">💖</span>
+            <h3 class="font-bubble">WOULD YOU LOVE ME?</h3>
+            <p>My heart has a sweet question for you before you enter...</p>
+            <div class="modal-buttons-deck">
+                <button class="candy-btn yes-love-btn" id="yesBtn" onclick="handleLoveYesManual()">YES, FOREVER!
+                    👑</button>
+                <button class="candy-btn no-love-btn" id="noBtn">NO 💔</button>
+            </div>
+        </div>
+    </div>
+    <!-- Nonstop falling candy sprinkles & romantic hearts -->
+    <canvas id="canvas-candyshower"></canvas>
+    <!-- Cursor magic candy trail -->
+    <canvas id="canvas-wand"></canvas>
+
+    <!-- Side Candy Cane Columns -->
+    <div class="candy-cane-pillar pillar-left"></div>
+    <div class="candy-cane-pillar pillar-right"></div>
+
+    <!-- Centered Full-Screen Love Cabinet -->
+    <main class="love-cabinet-container">
+
+        <!-- Hanging Chocolate Name Sign -->
+        <div class="romantic-sign-board bounce-loop">
+            <span class="sign-string string-left"></span>
+            <span class="sign-string string-right"></span>
+
+            <p class="love-subtitle font-bubble">❤ HAPPY 18TH BIRTHDAY TO MY GORGEOUS QUEEN ❤</p>
+
+            <!-- Dripping Chocolate Name YAATHRA -->
+            <div class="chocolate-name-container">
+                <h1 class="chocolate-dripping-name" id="drippingTitle">
+                    YAATHRA
+                    <!-- Multi-colored sugar sprinkles -->
+                    <span class="sprinkle color-pink" style="top: 15%; left: 5%;"></span>
+                    <span class="sprinkle color-yellow" style="top: 25%; left: 18%;"></span>
+                    <span class="sprinkle color-green" style="top: 10%; left: 35%;"></span>
+                    <span class="sprinkle color-cyan" style="top: 30%; left: 48%;"></span>
+                    <span class="sprinkle color-orange" style="top: 12%; left: 62%;"></span>
+                    <span class="sprinkle color-yellow" style="top: 28%; left: 75%;"></span>
+                    <span class="sprinkle color-pink" style="top: 18%; left: 90%;"></span>
+                </h1>
+                <div class="drip-drops-wrapper">
+                    <span class="drip-drop drop-slow" style="left: 12%;"></span>
+                    <span class="drip-drop drop-fast" style="left: 28%;"></span>
+                    <span class="drip-drop" style="left: 45%;"></span>
+                    <span class="drip-drop drop-slow" style="left: 60%;"></span>
+                    <span class="drip-drop drop-fast" style="left: 78%;"></span>
+                    <span class="drip-drop" style="left: 88%;"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Central Love Letter & Widgets grid -->
+        <div class="love-letter-deck">
+
+            <!-- LEFT WIDGET: Mini 3-Scoop Cone -->
+            <div class="deck-widget left-widget">
+                <div class="mini-tower-label font-bubble">TASTE THE MAGIC</div>
+                <div class="mini-ice-cream">
+                    <!-- Scoop 3 (Grape) -->
+                    <div class="mini-scoop scoop-grape bounce-hover" data-scoop="future" style="z-index: 5;">
+                        <span class="cherry-top">🍒</span>
+                        <div class="scoop-light"></div>
+                    </div>
+                    <!-- Scoop 2 (Yellow) -->
+                    <div class="mini-scoop scoop-yellow bounce-hover" data-scoop="heart"
+                        style="z-index: 4; margin-top: -30px;">
+                        <div class="scoop-light"></div>
+                    </div>
+                    <!-- Scoop 1 (Pink) -->
+                    <div class="mini-scoop scoop-pink bounce-hover" data-scoop="love"
+                        style="z-index: 3; margin-top: -30px;">
+                        <div class="scoop-light"></div>
+                    </div>
+                    <div class="mini-cone"></div>
+                </div>
+                <div class="mini-scan-plaque font-bubble" id="conePlaque">HOVER THE CONE! 🍦</div>
+            </div>
+
+            <!-- CENTER: The Glowing Sugar Scroll Love Letter -->
+            <article class="deck-center-scroll">
+                <div class="scroll-ribbon top-ribbon"></div>
+                <div class="scroll-envelope-body">
+                    <p class="salutation font-bubble">To My Sweetest Girlfriend,</p>
+                    <p class="love-text-body">
+                        Yaathra, thank you so much for being with me. You are my absolute <strong>gem 💎</strong>, my
+                        constant sunshine, and the girl of my dreams. You make every single day a million times sweeter
+                        just by being in it, and I am so incredibly lucky to love you. Happy 18th Birthday, my beautiful
+                        queen! Here's to forever. Love you so much di kundu 🤗
+                    </p>
+                    <!-- 4 Romantic Floating Polaroid Photos in the 4 Corners -->
+                    <div class="corner-polaroids-container">
+                        <div class="polaroid-frame corner-p1" onclick="playSoftPop()">
+                            <img src="photo1.jpeg" alt="Yaathra 1">
+                            <div class="polaroid-caption font-bubble">My Gem 💎</div>
+                        </div>
+                        <div class="polaroid-frame corner-p2" onclick="playSoftPop()">
+                            <img src="photo2.jpeg" alt="Yaathra 2">
+                            <div class="polaroid-caption font-bubble">My Sunshine ☀️</div>
+                        </div>
+                        <div class="polaroid-frame corner-p3" onclick="playSoftPop()">
+                            <img src="photo3.jpeg" alt="Yaathra 3">
+                            <div class="polaroid-caption font-bubble">Cute Smile ✨</div>
+                        </div>
+                        <div class="polaroid-frame corner-p4" onclick="playSoftPop()">
+                            <img src="photo4.jpeg" alt="Yaathra 4">
+                            <div class="polaroid-caption font-bubble">Forever Yours 💖</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-ribbon bottom-ribbon"></div>
+            </article>
+
+            <!-- RIGHT WIDGET: Bouncing Kinder Joy Egg -->
+            <div class="deck-widget right-widget">
+                <div class="mini-egg-label font-bubble">CRACK OPEN MY LOVE</div>
+                <div class="mini-egg-wrapper">
+                    <div class="mini-egg bounce-loop" id="miniEgg">
+                        <!-- Gloss highlight layer -->
+                        <div class="egg-gloss"></div>
+                        <!-- Pull tabs on the sides -->
+                        <div class="egg-tab tab-left"></div>
+                        <div class="egg-tab tab-right"></div>
+                        <!-- Split foils -->
+                        <div class="egg-half half-left"></div>
+                        <div class="egg-half half-right"></div>
+                        <div class="egg-seal-line"></div>
+                        <!-- Golden Heart surprise inside when cracked! -->
+                        <div class="egg-surprise">💖</div>
+                    </div>
+                </div>
+                <div class="egg-reveal-box font-bubble" id="eggRevealNote">CLICK ME! 🥚</div>
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Background music node loop -->
+    <audio id="candyAudio" loop src="remo_bgm.mp3"></audio>
+
+    <!-- Interactive script Core -->
+    <script src="app.js"></script>
+</body>
+
+</html>
